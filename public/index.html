@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Student Management</h1>
+            <p>Manage your student records easily.</p>
+        </header>
+
+        <section class="form-section">
+            <h2 id="form-title">Add New Student</h2>
+
+            <form id="student-form">
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter student name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="Enter age"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+                <button type="submit" id="submit-btn">
+                    Add Student
+                </button>
+
+                <button type="button" id="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+        </section>
+
+        <section class="students-section">
+            <h2>Student Records</h2>
+
+            <p id="message"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="student-list">
+                        <!-- Student records appear here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

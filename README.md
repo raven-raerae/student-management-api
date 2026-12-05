@@ -1,30 +1,63 @@
-# Student Management REST API
+# Student Management System
 
-## Project Description
-A REST API built using Node.js and Express.js to perform CRUD operations on student records.
+A simple full-stack Student Management System built using Node.js, Express.js, SQLite, HTML, CSS and JavaScript.
+
+## Features
+
+- Add new student records.
+- View all students.
+- View individual student details.
+- Update existing student records.
+- Delete student records.
+- Validate user input before storing data.
+- Permanently store student information using SQLite.
+- Responsive frontend design.
 
 ## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
 - Node.js
 - Express.js
-- JavaScript
-- Postman
+- SQLite
+- better-sqlite3
 
-## Installation
+## Project Structure
 
-1. Clone or download the project.
-2. Install dependencies:
-
-```bash
-npm install
+```text
+student-api/
+│
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── database.js
+├── server.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
 ```
 
-3. Start the server:
+## Database Schema
 
-```bash
-node server.js
-```
+The application uses an SQLite database with a `students` table.
 
-Server runs at `http://localhost:3000`.
+| Column | Data Type | Description |
+|---|---|---|
+| id | INTEGER | Primary key, auto-increment |
+| name | TEXT | Student name |
+| age | INTEGER | Student age |
+
+## Input Validation
+
+The application validates student information before storing it.
+
+- Student name cannot be empty.
+- Age must be a positive integer.
+- Invalid inputs return a 400 Bad Request response.
 
 ## API Endpoints
 
@@ -36,11 +69,34 @@ Server runs at `http://localhost:3000`.
 | PUT | /students/:id | Update a student |
 | DELETE | /students/:id | Delete a student |
 
-## Status Codes
-- 200: Successful request
-- 201: Resource created
-- 400: Invalid input
-- 404: Student not found
+## How to Run the Project
 
-## Data Storage
-Student records are stored in an in-memory JavaScript array. Data resets when the server restarts.
+1. Clone this repository.
+2. Open the project folder in VS Code.
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the application:
+
+```bash
+node server.js
+```
+
+5. Open your browser and visit:
+
+```text
+http://localhost:3000
+```
+
+The SQLite database is automatically created when the application starts.
+
+## Data Persistence
+
+Student records are stored in an SQLite database file named `students.db`. Data remains saved even after restarting the server.
+
+## Author
+
+Developed as a Full Stack Development project.
