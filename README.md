@@ -1,17 +1,17 @@
+
 # Student Management System
 
-A simple full-stack Student Management System built using Node.js, Express.js, SQLite, HTML, CSS and JavaScript.
+An authenticated Student Management System built using Node.js, Express.js, PostgreSQL, and JavaScript.
 
 ## Features
 
-- Add new student records.
-- View all students.
-- View individual student details.
-- Update existing student records.
-- Delete student records.
-- Validate user input before storing data.
-- Permanently store student information using SQLite.
-- Responsive frontend design.
+- User registration and login
+- Secure password hashing using bcrypt
+- JWT-based authentication
+- Add, view, edit, and delete student records
+- Individual student records for each user
+- PostgreSQL database using Supabase
+- Responsive frontend
 
 ## Technologies Used
 
@@ -20,83 +20,79 @@ A simple full-stack Student Management System built using Node.js, Express.js, S
 - JavaScript
 - Node.js
 - Express.js
-- SQLite
-- better-sqlite3
+- PostgreSQL
+- Supabase
+- bcrypt
+- JSON Web Token (JWT)
 
 ## Project Structure
 
-```text
 student-api/
-│
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── database.js
-├── server.js
-├── package.json
-├── package-lock.json
-├── .gitignore
-└── README.md
-```
+- public/
+  - index.html
+  - style.css
+  - script.js
+- database.js
+- server.js
+- package.json
+- .gitignore
 
-## Database Schema
+## Installation
 
-The application uses an SQLite database with a `students` table.
+1. Clone this repository:
 
-| Column | Data Type | Description |
-|---|---|---|
-| id | INTEGER | Primary key, auto-increment |
-| name | TEXT | Student name |
-| age | INTEGER | Student age |
+   git clone https://github.com/raven-raerae/student-management-api.git
 
-## Input Validation
+2. Navigate into the project folder:
 
-The application validates student information before storing it.
+   cd student-api
 
-- Student name cannot be empty.
-- Age must be a positive integer.
-- Invalid inputs return a 400 Bad Request response.
+3. Install dependencies:
 
-## API Endpoints
+   npm install
+
+4. Create a `.env` file in the project root:
+
+   DATABASE_URL=your_supabase_connection_string
+   JWT_SECRET=your_secure_random_secret
+
+5. Start the application:
+
+   npm start
+
+6. Open http://localhost:3000 in your browser.
+
+## Environment Variables
+
+- DATABASE_URL: PostgreSQL connection string from Supabase.
+- JWT_SECRET: Secret key used for signing JWT tokens.
+
+Never upload your `.env` file or expose your database credentials.
+
+## API Routes
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /students | Get all students |
-| GET | /students/:id | Get student by ID |
+| POST | /register | Register a user |
+| POST | /login | Login |
+| GET | /students | Get user's students |
+| GET | /students/:id | Get a student |
 | POST | /students | Add a student |
 | PUT | /students/:id | Update a student |
 | DELETE | /students/:id | Delete a student |
+| GET | /health | Health check |
 
-## How to Run the Project
+Student routes require JWT authentication.
 
-1. Clone this repository.
-2. Open the project folder in VS Code.
-3. Install dependencies:
+## Database
 
-```bash
-npm install
-```
+The application uses Supabase PostgreSQL with two tables:
 
-4. Start the application:
+- users
+- students
 
-```bash
-node server.js
-```
-
-5. Open your browser and visit:
-
-```text
-http://localhost:3000
-```
-
-The SQLite database is automatically created when the application starts.
-
-## Data Persistence
-
-Student records are stored in an SQLite database file named `students.db`. Data remains saved even after restarting the server.
+Each student record is associated with its owner through `user_id`.
 
 ## Author
 
-Developed as a Full Stack Development project.
+Student Management System - Capstone Project

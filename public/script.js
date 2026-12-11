@@ -1,6 +1,24 @@
 
 const API_URL = "/students";
 
+// Authentication elements
+const authSection = document.getElementById("auth-section");
+const appSection = document.getElementById("app-section");
+const authForm = document.getElementById("auth-form");
+const authTitle = document.getElementById("auth-title");
+const authName = document.getElementById("auth-name");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const authSubmit = document.getElementById("auth-submit");
+const authMessage = document.getElementById("auth-message");
+const toggleAuth = document.getElementById("toggle-auth");
+const logoutBtn = document.getElementById("logout-btn");
+const userName = document.getElementById("user-name");
+
+let isRegistering = false;
+let token = null;
+
+// Student elements
 const form = document.getElementById("student-form");
 const nameInput = document.getElementById("name");
 const ageInput = document.getElementById("age");
@@ -13,22 +31,129 @@ const formTitle = document.getElementById("form-title");
 
 let editingId = null;
 
-// Display messages
+// Authentication message
+function showAuthMessage(text, isError = false) {
+    authMessage.textContent = text;
+    authMessage.style.color = isError ? "red" : "green";
+}
+
+// Student message
 function showMessage(text, isError = false) {
     message.textContent = text;
     message.style.color = isError ? "red" : "green";
 }
 
+// Toggle between login and registration
+toggleAuth.addEventListener("click", () => {
+    isRegistering = !isRegistering;
+
+    authTitle.textContent = isRegistering ? "Register" : "Login";
+    authSubmit.textContent = isRegistering ? "Register" : "Login";
+
+    authName.hidden = !isRegistering;
+    authName.required = isRegistering;
+
+    toggleAuth.textContent = isRegistering
+        ? "Already have an account? Login"
+        : "Don't have an account? Register";
+
+    showAuthMessage("");
+});
+
+// Register and login
+authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const endpoint = isRegistering ? "/register" : "/login";
+
+    const data = {
+        email: authEmail.value.trim(),
+        password: authPassword.value
+    };
+
+    if (isRegistering) {
+        data.name = authName.value.trim();
+    }
+
+    try {
+        authSubmit.disabled = true;
+
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Authentication failed");
+        }
+
+        if (isRegistering) {
+            showAuthMessage("Registration successful! Please log in.");
+
+            isRegistering = false;
+            authForm.reset();
+
+            authTitle.textContent = "Login";
+            authSubmit.textContent = "Login";
+            authName.hidden = true;
+            authName.required = false;
+
+            toggleAuth.textContent = "Don't have an account? Register";
+
+        } else {
+            token = result.token;
+
+            userName.textContent = result.user.name;
+
+            authSection.hidden = true;
+            appSection.hidden = false;
+
+            authForm.reset();
+
+            loadStudents();
+        }
+
+    } catch (error) {
+        showAuthMessage(error.message, true);
+
+    } finally {
+        authSubmit.disabled = false;
+    }
+});
+
+// Logout
+logoutBtn.addEventListener("click", () => {
+    token = null;
+
+    appSection.hidden = true;
+    authSection.hidden = false;
+
+    studentList.innerHTML = "";
+    authForm.reset();
+    resetForm();
+
+    showAuthMessage("You have logged out successfully.");
+});
+
 // GET - Fetch all students
 async function loadStudents() {
     try {
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-            throw new Error("Unable to load students");
-        }
+        const response = await fetch(API_URL, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
 
         const students = await response.json();
+
+        if (!response.ok) {
+            throw new Error(students.message || "Unable to load students");
+        }
 
         studentList.innerHTML = "";
 
@@ -49,6 +174,7 @@ async function loadStudents() {
             const editButton = document.createElement("button");
             editButton.textContent = "Edit";
             editButton.className = "edit-btn";
+
             editButton.addEventListener("click", () => {
                 editStudent(student);
             });
@@ -56,6 +182,7 @@ async function loadStudents() {
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Delete";
             deleteButton.className = "delete-btn";
+
             deleteButton.addEventListener("click", () => {
                 deleteStudent(student.id);
             });
@@ -95,7 +222,8 @@ form.addEventListener("submit", async (event) => {
         const response = await fetch(url, {
             method,
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify(student)
         });
@@ -152,7 +280,10 @@ async function deleteStudent(id) {
 
     try {
         const response = await fetch(`${API_URL}/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
         });
 
         const result = await response.json();
@@ -168,6 +299,3 @@ async function deleteStudent(id) {
         showMessage(error.message, true);
     }
 }
-
-// Load students when page opens
-loadStudents();

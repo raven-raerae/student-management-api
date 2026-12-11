@@ -15,57 +15,104 @@
             <p>Manage your student records easily.</p>
         </header>
 
-        <section class="form-section">
-            <h2 id="form-title">Add New Student</h2>
+        <!-- Authentication Section -->
+        <section id="auth-section">
+            <h2 id="auth-title">Login</h2>
 
-            <form id="student-form">
+            <form id="auth-form">
                 <input
                     type="text"
-                    id="name"
-                    placeholder="Enter student name"
+                    id="auth-name"
+                    placeholder="Enter your name"
+                    hidden
+                >
+
+                <input
+                    type="email"
+                    id="auth-email"
+                    placeholder="Enter your email"
                     required
                 >
 
                 <input
-                    type="number"
-                    id="age"
-                    placeholder="Enter age"
-                    min="1"
-                    step="1"
+                    type="password"
+                    id="auth-password"
+                    placeholder="Enter your password"
                     required
                 >
 
-                <button type="submit" id="submit-btn">
-                    Add Student
-                </button>
-
-                <button type="button" id="cancel-btn" hidden>
-                    Cancel Edit
+                <button type="submit" id="auth-submit">
+                    Login
                 </button>
             </form>
+
+            <p id="auth-message"></p>
+
+            <button type="button" id="toggle-auth">
+                Don't have an account? Register
+            </button>
         </section>
 
-        <section class="students-section">
-            <h2>Student Records</h2>
+        <!-- Student Management Section -->
+        <section id="app-section" hidden>
 
-            <p id="message"></p>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Age</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="student-list">
-                        <!-- Student records appear here -->
-                    </tbody>
-                </table>
+            <div class="user-bar">
+                <p>Welcome, <span id="user-name"></span>!</p>
+                <button type="button" id="logout-btn">Logout</button>
             </div>
+
+            <section class="form-section">
+                <h2 id="form-title">Add New Student</h2>
+
+                <form id="student-form">
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter student name"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="age"
+                        placeholder="Enter age"
+                        min="1"
+                        step="1"
+                        required
+                    >
+
+                    <button type="submit" id="submit-btn">
+                        Add Student
+                    </button>
+
+                    <button type="button" id="cancel-btn" hidden>
+                        Cancel Edit
+                    </button>
+                </form>
+            </section>
+
+            <section class="students-section">
+                <h2>Student Records</h2>
+
+                <p id="message"></p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="student-list">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
         </section>
     </div>
 

@@ -1,18 +1,36 @@
 
-const Database = require("better-sqlite3");
+const { Pool } = require("pg");
 
-// Create or connect to the database
-const db = new Database("students.db");
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
+});
 
-// Create students table
-db.prepare(`
-    CREATE TABLE IF NOT EXISTS students (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        age INTEGER NOT NULL CHECK(age > 0)
-    )
-`).run();
+async function initializeDatabase() {
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS users (
+            id SERIAL PRIMARY KEY,
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
+        )
+    `);
 
-console.log("Database connected successfully!");
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS students (
+            id SERIAL PRIMARY KEY,
+            name TEXT NOT NULL,
+            age INTEGER NOT NULL CHECK (age > 0),
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
+        )
+    `);
 
-module.exports = db;
+    console.log("PostgreSQL tables are ready!");
+}
+
+module.exports = {
+    query: (text, params) => pool.query(text, params),
+    initializeDatabase
+};
